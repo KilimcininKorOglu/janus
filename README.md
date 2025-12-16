@@ -17,6 +17,26 @@ Named after Janus, the Roman god of doors and transitions, this tool provides a 
 - Multiple Targets - Ping multiple hosts sequentially
 - Single Binary - Easy deployment
 
+## Comparison with Standard Ping
+
+| Feature | ping | fping | goping | Janus |
+|---------|------|-------|--------|-------|
+| ICMP ping | Yes | Yes | Yes | Yes |
+| TCP ping | No | No | Yes | Yes |
+| UDP ping | No | No | Yes | Yes |
+| Interface selection | Limited | Yes | No | Yes |
+| IPv6 support | Yes | Yes | Yes | Yes |
+| JSON output | No | No | No | Yes |
+| CSV output | No | No | No | Yes |
+| Multiple targets | No | Yes | Yes | Yes |
+| Targets from file | No | Yes | No | Yes |
+| Zero dependencies | N/A | N/A | No | Yes |
+| Single binary | N/A | N/A | Yes | Yes |
+| Unprivileged mode | No | No | Yes | Yes |
+| Cross-platform | Limited | Limited | Yes | Yes |
+| Custom timestamp | No | No | No | Yes |
+| Verbose mode | No | No | No | Yes |
+
 ## Installation
 
 ### Pre-built Binaries
