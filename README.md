@@ -19,23 +19,23 @@ Named after Janus, the Roman god of doors and transitions, this tool provides a 
 
 ## Comparison with Standard Ping
 
-| Feature              | ping | fping | goping | Janus |
-|----------------------|:----:|:-----:|:------:|:-----:|
-| ICMP ping            |  +   |   +   |   +    |   +   |
-| TCP ping             |  -   |   -   |   +    |   +   |
-| UDP ping             |  -   |   -   |   +    |   +   |
-| Interface selection  |  ~   |   +   |   -    |   +   |
-| IPv6 support         |  +   |   +   |   +    |   +   |
-| JSON output          |  -   |   -   |   -    |   +   |
-| CSV output           |  -   |   -   |   -    |   +   |
-| Multiple targets     |  -   |   +   |   +    |   +   |
-| Targets from file    |  -   |   +   |   -    |   +   |
-| Zero dependencies    |  -   |   -   |   -    |   +   |
-| Single binary        |  -   |   -   |   +    |   +   |
-| Unprivileged mode    |  -   |   -   |   +    |   +   |
-| Cross-platform       |  ~   |   ~   |   +    |   +   |
-| Custom timestamp     |  -   |   -   |   -    |   +   |
-| Verbose config       |  -   |   -   |   -    |   +   |
+| Feature             | ping | fping | goping | Janus |
+|---------------------|:----:|:-----:|:------:|:-----:|
+| ICMP ping           |  +   |   +   |   +    |   +   |
+| TCP ping            |  -   |   -   |   +    |   +   |
+| UDP ping            |  -   |   -   |   +    |   +   |
+| Interface selection |  ~   |   +   |   -    |   +   |
+| IPv6 support        |  +   |   +   |   +    |   +   |
+| JSON output         |  -   |   -   |   -    |   +   |
+| CSV output          |  -   |   -   |   -    |   +   |
+| Multiple targets    |  -   |   +   |   +    |   +   |
+| Targets from file   |  -   |   +   |   -    |   +   |
+| Zero dependencies   |  -   |   -   |   -    |   +   |
+| Single binary       |  -   |   -   |   +    |   +   |
+| Unprivileged mode   |  -   |   -   |   +    |   +   |
+| Cross-platform      |  ~   |   ~   |   +    |   +   |
+| Custom timestamp    |  -   |   -   |   -    |   +   |
+| Verbose config      |  -   |   -   |   -    |   +   |
 
 `+` Supported | `-` Not supported | `~` Limited support
 
@@ -427,15 +427,15 @@ INDEX  NAME            IPv4               IPv6                                  
 
 ## Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| 0 | Success - all packets received |
-| 1 | Error - general error |
-| 2 | Partial - some packets lost |
-| 64 | Usage error - invalid arguments |
-| 65 | No route to host |
-| 68 | Host unknown |
-| 69 | Permission denied |
+| Code | Meaning                        |
+|------|--------------------------------|
+| 0    | Success - all packets received |
+| 1    | Error - general error          |
+| 2    | Partial - some packets lost    |
+| 64   | Usage error - invalid arguments|
+| 65   | No route to host               |
+| 68   | Host unknown                   |
+| 69   | Permission denied              |
 
 ## Privileges
 
