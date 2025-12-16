@@ -10,12 +10,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/keremgok/janus/internal/cli"
-	"github.com/keremgok/janus/internal/config"
-	"github.com/keremgok/janus/internal/network"
-	"github.com/keremgok/janus/internal/output"
-	"github.com/keremgok/janus/internal/ping"
-	"github.com/keremgok/janus/internal/stats"
+	"janus/internal/cli"
+	"janus/internal/config"
+	"janus/internal/network"
+	"janus/internal/output"
+	"janus/internal/ping"
+	"janus/internal/stats"
 )
 
 // Exit codes

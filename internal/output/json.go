@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/keremgok/janus/internal/config"
-	"github.com/keremgok/janus/internal/ping"
-	"github.com/keremgok/janus/internal/stats"
+	"janus/internal/config"
+	"janus/internal/ping"
+	"janus/internal/stats"
 )
 
 // JSONFormatter formats output as JSON.

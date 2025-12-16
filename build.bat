@@ -27,7 +27,7 @@ for /f "tokens=*" %%i in ('git rev-parse --short HEAD 2^>nul') do set "COMMIT=%%
 if "%COMMIT%"=="" set "COMMIT=unknown"
 
 :: LDFLAGS
-set "LDFLAGS=-ldflags "-s -w -X github.com/keremgok/janus/internal/cli.Version=%VERSION% -X github.com/keremgok/janus/internal/cli.BuildTime=%BUILD_TIME% -X github.com/keremgok/janus/internal/cli.Commit=%COMMIT%""
+set "LDFLAGS=-ldflags "-s -w -X janus/internal/cli.Version=%VERSION% -X janus/internal/cli.BuildTime=%BUILD_TIME% -X janus/internal/cli.Commit=%COMMIT%""
 
 :: Parse command
 if "%1"=="" goto :build

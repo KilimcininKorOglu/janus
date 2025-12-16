@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/keremgok/janus/internal/config"
+	"janus/internal/config"
 )
 
 // ResolveTarget resolves a hostname or IP string to an IP address.

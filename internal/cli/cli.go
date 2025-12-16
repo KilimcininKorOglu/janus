@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/keremgok/janus/internal/config"
+	"janus/internal/config"
 )
 
 // Version information (set via ldflags).

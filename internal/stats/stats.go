@@ -5,7 +5,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/keremgok/janus/internal/ping"
+	"janus/internal/ping"
 )
 
 // Statistics holds aggregated statistics for a ping session.

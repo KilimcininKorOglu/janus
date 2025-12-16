@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keremgok/janus/internal/config"
-	"github.com/keremgok/janus/internal/ping"
-	"github.com/keremgok/janus/internal/stats"
+	"janus/internal/config"
+	"janus/internal/ping"
+	"janus/internal/stats"
 )
 
 func TestCSVFormatterFormatHeader(t *testing.T) {

@@ -19,23 +19,25 @@ Named after Janus, the Roman god of doors and transitions, this tool provides a 
 
 ## Comparison with Standard Ping
 
-| Feature | ping | fping | goping | Janus |
-|---------|------|-------|--------|-------|
-| ICMP ping | Yes | Yes | Yes | Yes |
-| TCP ping | No | No | Yes | Yes |
-| UDP ping | No | No | Yes | Yes |
-| Interface selection | Limited | Yes | No | Yes |
-| IPv6 support | Yes | Yes | Yes | Yes |
-| JSON output | No | No | No | Yes |
-| CSV output | No | No | No | Yes |
-| Multiple targets | No | Yes | Yes | Yes |
-| Targets from file | No | Yes | No | Yes |
-| Zero dependencies | N/A | N/A | No | Yes |
-| Single binary | N/A | N/A | Yes | Yes |
-| Unprivileged mode | No | No | Yes | Yes |
-| Cross-platform | Limited | Limited | Yes | Yes |
-| Custom timestamp | No | No | No | Yes |
-| Verbose mode | No | No | No | Yes |
+| Feature              | ping | fping | goping | Janus |
+|----------------------|:----:|:-----:|:------:|:-----:|
+| ICMP ping            |  +   |   +   |   +    |   +   |
+| TCP ping             |  -   |   -   |   +    |   +   |
+| UDP ping             |  -   |   -   |   +    |   +   |
+| Interface selection  |  ~   |   +   |   -    |   +   |
+| IPv6 support         |  +   |   +   |   +    |   +   |
+| JSON output          |  -   |   -   |   -    |   +   |
+| CSV output           |  -   |   -   |   -    |   +   |
+| Multiple targets     |  -   |   +   |   +    |   +   |
+| Targets from file    |  -   |   +   |   -    |   +   |
+| Zero dependencies    |  -   |   -   |   -    |   +   |
+| Single binary        |  -   |   -   |   +    |   +   |
+| Unprivileged mode    |  -   |   -   |   +    |   +   |
+| Cross-platform       |  ~   |   ~   |   +    |   +   |
+| Custom timestamp     |  -   |   -   |   -    |   +   |
+| Verbose config       |  -   |   -   |   -    |   +   |
+
+`+` Supported | `-` Not supported | `~` Limited support
 
 ## Installation
 

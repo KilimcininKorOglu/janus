@@ -4,7 +4,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/keremgok/janus/internal/config"
+	"janus/internal/config"
 )
 
 func TestResolveTargetIP(t *testing.T) {

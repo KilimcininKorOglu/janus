@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keremgok/janus/internal/ping"
+	"janus/internal/ping"
 )
 
 func TestNewCollector(t *testing.T) {

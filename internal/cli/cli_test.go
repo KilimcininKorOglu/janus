@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/keremgok/janus/internal/config"
+	"janus/internal/config"
 )
 
 func TestParseArgs(t *testing.T) {

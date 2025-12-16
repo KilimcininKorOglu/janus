@@ -13,7 +13,7 @@ BINARY_DIR := bin
 VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 BUILD_TIME := $(shell date -u '+%Y-%m-%d_%H:%M:%S')
 COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
-LDFLAGS := -ldflags "-s -w -X github.com/keremgok/janus/internal/cli.Version=$(VERSION) -X github.com/keremgok/janus/internal/cli.BuildTime=$(BUILD_TIME) -X github.com/keremgok/janus/internal/cli.Commit=$(COMMIT)"
+LDFLAGS := -ldflags "-s -w -X janus/internal/cli.Version=$(VERSION) -X janus/internal/cli.BuildTime=$(BUILD_TIME) -X janus/internal/cli.Commit=$(COMMIT)"
 
 # OS/Arch detection
 GOOS := $(shell go env GOOS)

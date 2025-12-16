@@ -1,3 +1,3 @@
-module github.com/keremgok/janus
+module janus
 
 go 1.24.4
