@@ -15,14 +15,16 @@ import (
 
 var (
 	iphlpapi             = syscall.NewLazyDLL("iphlpapi.dll")
+	ws2_32               = syscall.NewLazyDLL("ws2_32.dll")
 	procIcmpCreateFile   = iphlpapi.NewProc("IcmpCreateFile")
 	procIcmpCloseHandle  = iphlpapi.NewProc("IcmpCloseHandle")
 	procIcmpSendEcho     = iphlpapi.NewProc("IcmpSendEcho")
 	procIcmp6CreateFile  = iphlpapi.NewProc("Icmp6CreateFile")
 	procIcmp6SendEcho2   = iphlpapi.NewProc("Icmp6SendEcho2")
+	procWSAStartup       = ws2_32.NewProc("WSAStartup")
 )
 
-// ICMP_ECHO_REPLY structure
+// ICMP_ECHO_REPLY structure for IPv4
 type icmpEchoReply struct {
 	Address       uint32
 	Status        uint32
@@ -39,6 +41,22 @@ type ipOptionInformation struct {
 	Flags       uint8
 	OptionsSize uint8
 	OptionsData uintptr
+}
+
+// SOCKADDR_IN6 structure for IPv6
+type sockaddrIn6 struct {
+	Family   uint16
+	Port     uint16
+	FlowInfo uint32
+	Addr     [16]byte
+	ScopeID  uint32
+}
+
+// ICMPV6_ECHO_REPLY structure for IPv6
+type icmpv6EchoReply struct {
+	Address       sockaddrIn6
+	Status        uint32
+	RoundTripTime uint32
 }
 
 // ICMP status codes
@@ -193,11 +211,90 @@ func (p *ICMPPinger) pingIPv4(ctx context.Context, result *PingResult) (*PingRes
 }
 
 func (p *ICMPPinger) pingIPv6(ctx context.Context, result *PingResult) (*PingResult, error) {
-	// IPv6 ping implementation using Icmp6SendEcho2
-	// This is more complex and requires proper sockaddr_in6 structures
-	// For now, return an error indicating IPv6 is not fully implemented
-	result.Status = StatusError
-	result.Error = fmt.Errorf("IPv6 ICMP not yet implemented on Windows")
+	// Prepare payload
+	payload := make([]byte, p.PayloadSize)
+	for i := range payload {
+		payload[i] = byte(i & 0xff)
+	}
+	
+	// Prepare source address (any)
+	var sourceAddr sockaddrIn6
+	sourceAddr.Family = 23 // AF_INET6
+	
+	// Prepare destination address
+	var destAddr sockaddrIn6
+	destAddr.Family = 23 // AF_INET6
+	copy(destAddr.Addr[:], p.Target.To16())
+	
+	// Prepare reply buffer - needs to be large enough for ICMPV6_ECHO_REPLY + data
+	replySize := uint32(unsafe.Sizeof(icmpv6EchoReply{})) + uint32(p.PayloadSize) + 8 + 65536
+	replyBuffer := make([]byte, replySize)
+	
+	// Set timeout in milliseconds
+	timeoutMs := uint32(p.Timeout.Milliseconds())
+	
+	// Call Icmp6SendEcho2
+	// DWORD Icmp6SendEcho2(
+	//   HANDLE                 IcmpHandle,
+	//   HANDLE                 Event,
+	//   PIO_APC_ROUTINE        ApcRoutine,
+	//   PVOID                  ApcContext,
+	//   struct sockaddr_in6    *SourceAddress,
+	//   struct sockaddr_in6    *DestinationAddress,
+	//   LPVOID                 RequestData,
+	//   WORD                   RequestSize,
+	//   PIP_OPTION_INFORMATION RequestOptions,
+	//   LPVOID                 ReplyBuffer,
+	//   DWORD                  ReplySize,
+	//   DWORD                  Timeout
+	// )
+	start := time.Now()
+	ret, _, err := procIcmp6SendEcho2.Call(
+		uintptr(p.handle),
+		0, // Event
+		0, // ApcRoutine
+		0, // ApcContext
+		uintptr(unsafe.Pointer(&sourceAddr)),
+		uintptr(unsafe.Pointer(&destAddr)),
+		uintptr(unsafe.Pointer(&payload[0])),
+		uintptr(len(payload)),
+		0, // RequestOptions
+		uintptr(unsafe.Pointer(&replyBuffer[0])),
+		uintptr(replySize),
+		uintptr(timeoutMs),
+	)
+	rtt := time.Since(start)
+	
+	if ret == 0 {
+		if err == syscall.Errno(IP_REQ_TIMED_OUT) {
+			result.Status = StatusTimeout
+			return result, nil
+		}
+		result.Status = StatusError
+		result.Error = fmt.Errorf("Icmp6SendEcho2 failed: %w", err)
+		return result, nil
+	}
+	
+	// Parse reply
+	reply := (*icmpv6EchoReply)(unsafe.Pointer(&replyBuffer[0]))
+	
+	switch reply.Status {
+	case IP_SUCCESS:
+		result.Status = StatusSuccess
+		result.RTT = rtt
+		result.TTL = 0 // IPv6 doesn't return TTL in the same way
+		result.Bytes = p.PayloadSize + 8 // ICMP header size
+	case IP_REQ_TIMED_OUT:
+		result.Status = StatusTimeout
+	case IP_DEST_NET_UNREACHABLE, IP_DEST_HOST_UNREACHABLE:
+		result.Status = StatusUnreachable
+	case IP_TTL_EXPIRED_TRANSIT, IP_TTL_EXPIRED_REASSEM:
+		result.Status = StatusTTLExceeded
+	default:
+		result.Status = StatusError
+		result.Error = fmt.Errorf("ICMPv6 error status: %d", reply.Status)
+	}
+	
 	return result, nil
 }
 
