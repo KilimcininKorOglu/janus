@@ -39,6 +39,33 @@ func (f *TextFormatter) FormatHeader(cfg *config.Config, targetIP string) string
 	sb.WriteString("\n")
 	sb.WriteString(fmt.Sprintf("%d bytes of data, %s mode\n", cfg.PayloadSize, cfg.Mode.String()))
 	
+	// Verbose mode: show additional configuration details
+	if cfg.Verbose {
+		sb.WriteString(fmt.Sprintf("--- Configuration ---\n"))
+		sb.WriteString(fmt.Sprintf("  Target:      %s\n", target))
+		sb.WriteString(fmt.Sprintf("  IP Address:  %s\n", targetIP))
+		sb.WriteString(fmt.Sprintf("  Mode:        %s\n", cfg.Mode.String()))
+		if cfg.Mode != config.ModeICMP {
+			sb.WriteString(fmt.Sprintf("  Port:        %d\n", cfg.Port))
+		}
+		sb.WriteString(fmt.Sprintf("  Payload:     %d bytes\n", cfg.PayloadSize))
+		sb.WriteString(fmt.Sprintf("  TTL:         %d\n", cfg.TTL))
+		sb.WriteString(fmt.Sprintf("  Timeout:     %s\n", cfg.Timeout.String()))
+		sb.WriteString(fmt.Sprintf("  Interval:    %s\n", cfg.Interval.String()))
+		if cfg.Count > 0 {
+			sb.WriteString(fmt.Sprintf("  Count:       %d\n", cfg.Count))
+		} else {
+			sb.WriteString(fmt.Sprintf("  Count:       infinite\n"))
+		}
+		if cfg.Interface != "" {
+			sb.WriteString(fmt.Sprintf("  Interface:   %s\n", cfg.Interface))
+		}
+		if cfg.SourceIP != nil {
+			sb.WriteString(fmt.Sprintf("  Source IP:   %s\n", cfg.SourceIP.String()))
+		}
+		sb.WriteString(fmt.Sprintf("---------------------\n"))
+	}
+	
 	return sb.String()
 }
 
