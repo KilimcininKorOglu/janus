@@ -2,6 +2,7 @@
 package cli
 
 import (
+	"bufio"
 	"fmt"
 	"net"
 	"os"
@@ -24,6 +25,7 @@ func ParseArgs(args []string) (*config.Config, error) {
 	cfg := config.DefaultConfig()
 	
 	var targets []string
+	var targetsFile string
 	i := 0
 	
 	for i < len(args) {
@@ -189,6 +191,14 @@ func ParseArgs(args []string) (*config.Config, error) {
 		case arg == "--unprivileged":
 			cfg.Unprivileged = true
 		
+		// Targets file
+		case arg == "--targets":
+			i++
+			if i >= len(args) {
+				return nil, fmt.Errorf("missing value for %s", arg)
+			}
+			targetsFile = args[i]
+		
 		// Unknown flag
 		case strings.HasPrefix(arg, "-"):
 			return nil, fmt.Errorf("unknown flag: %s", arg)
@@ -201,6 +211,15 @@ func ParseArgs(args []string) (*config.Config, error) {
 		i++
 	}
 	
+	// Load targets from file if specified
+	if targetsFile != "" {
+		fileTargets, err := loadTargetsFromFile(targetsFile)
+		if err != nil {
+			return nil, fmt.Errorf("failed to load targets from file: %w", err)
+		}
+		targets = append(targets, fileTargets...)
+	}
+	
 	cfg.Targets = targets
 	
 	// Set default port if not specified
@@ -209,6 +228,32 @@ func ParseArgs(args []string) (*config.Config, error) {
 	}
 	
 	return cfg, nil
+}
+
+// loadTargetsFromFile reads targets from a file, one per line.
+func loadTargetsFromFile(filename string) ([]string, error) {
+	file, err := os.Open(filename)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	
+	var targets []string
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		// Skip empty lines and comments
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		targets = append(targets, line)
+	}
+	
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	
+	return targets, nil
 }
 
 // parseDuration parses a duration string that can be in seconds (float) or Go duration format.

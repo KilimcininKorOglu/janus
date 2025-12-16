@@ -51,6 +51,9 @@ PRIVILEGE OPTIONS:
     --privileged        Require privileged mode (fail if not available)
     --unprivileged      Force unprivileged mode
 
+INPUT OPTIONS:
+    --targets FILE      Read targets from file (one per line)
+
 GENERAL OPTIONS:
     -h, --help          Show this help
     -V, --version       Show version
@@ -61,6 +64,7 @@ EXAMPLES:
     janus --tcp -p 443 example.com
     janus --format json -o results.json example.com
     janus -4 -s 1024 -t 128 example.com
+    janus --targets hosts.txt -c 3
 
 EXIT CODES:
     0   Success - all packets received

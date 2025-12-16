@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"os"
 	"testing"
 	"time"
 
@@ -313,5 +314,71 @@ func TestParseFormat(t *testing.T) {
 				t.Errorf("parseFormat(%q) = %v, want %v", tt.input, got, tt.expected)
 			}
 		})
+	}
+}
+
+func TestLoadTargetsFromFile(t *testing.T) {
+	// Create temp file
+	content := "google.com\ncloudflare.com\n# comment\n\nexample.com\n"
+	tmpfile, err := os.CreateTemp("", "targets*.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.Remove(tmpfile.Name())
+
+	if _, err := tmpfile.WriteString(content); err != nil {
+		t.Fatal(err)
+	}
+	if err := tmpfile.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	targets, err := loadTargetsFromFile(tmpfile.Name())
+	if err != nil {
+		t.Fatalf("loadTargetsFromFile() error: %v", err)
+	}
+
+	expected := []string{"google.com", "cloudflare.com", "example.com"}
+	if len(targets) != len(expected) {
+		t.Fatalf("expected %d targets, got %d", len(expected), len(targets))
+	}
+
+	for i, target := range targets {
+		if target != expected[i] {
+			t.Errorf("targets[%d] = %q, want %q", i, target, expected[i])
+		}
+	}
+}
+
+func TestLoadTargetsFromFileNotFound(t *testing.T) {
+	_, err := loadTargetsFromFile("nonexistent_file_12345.txt")
+	if err == nil {
+		t.Error("expected error for non-existent file")
+	}
+}
+
+func TestParseArgsWithTargetsFile(t *testing.T) {
+	// Create temp file
+	content := "target1.com\ntarget2.com\n"
+	tmpfile, err := os.CreateTemp("", "targets*.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.Remove(tmpfile.Name())
+
+	if _, err := tmpfile.WriteString(content); err != nil {
+		t.Fatal(err)
+	}
+	if err := tmpfile.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	cfg, err := ParseArgs([]string{"--targets", tmpfile.Name()})
+	if err != nil {
+		t.Fatalf("ParseArgs() error: %v", err)
+	}
+
+	if len(cfg.Targets) != 2 {
+		t.Errorf("expected 2 targets, got %d", len(cfg.Targets))
 	}
 }
